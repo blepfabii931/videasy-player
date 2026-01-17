@@ -8,23 +8,27 @@
   </head> 
   <body>
     
-    <form id="videoIDForm">
+    <form id="movieIDForm">
       <label for="movieID">Movie ID</label>
       <input type="text" id="videoID">
+      <input type="submit" value="Submit">
+    </form>
+
+    <form id="tvIDForm">
       <label for="tvID">TV Show ID</label>
       <input type="text" id="tvID">
       <input type="submit" value="Submit">
     </form>
-    
     <iframe src="" width="100%" height="100%" frameborder="0" allowfullscreen allow="encrypted-media" id="videoSource"></iframe>
     
     <script>
-      const videoIDFormOutput = document.getElementById('videoIDForm');
+      const movieIDFormOutput = document.getElementById('movieIDForm');
+      const tvIDFormOutput = document.getElementById('tvIDForm');
       const videoSource = document.getElementById('videoSource');
       
       videoIDFormOutput.addEventListener('submit', function(event) {
         event.preventDefault();
-        const videoIDInput = document.getElementById('videoID');
+        const movieIDInput = document.getElementById('movieID');
         const tvIDInput = document.getElementByID('tvID');
         videoSource.src = "https://player.videasy.net/movie/" + videoIDInput.value + tvIDInput.value + "/";
 
