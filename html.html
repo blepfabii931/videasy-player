@@ -9,8 +9,10 @@
   <body>
     
     <form id="videoIDForm">
-      <label for="videoID">Video ID</label>
+      <label for="movieID">Movie ID</label>
       <input type="text" id="videoID">
+      <label for="tvID">TV Show ID</label>
+      <input type="text" id="tvID">
       <input type="submit" value="Submit">
     </form>
     
@@ -23,7 +25,8 @@
       videoIDFormOutput.addEventListener('submit', function(event) {
         event.preventDefault();
         const videoIDInput = document.getElementById('videoID');
-        videoSource.src = "https://player.videasy.net/movie/" + videoIDInput.value + "/";
+        const tvIDInput = document.getElementByID('tvID');
+        videoSource.src = "https://player.videasy.net/movie/" + videoIDInput.value + tvIDInput.value + "/";
 
       });
     </script>
