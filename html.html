@@ -7,33 +7,46 @@
     <title>Videasy Player</title>
   </head> 
   <body>
-    
+
     <form id="movieIDForm">
       <label for="movieID">Movie ID</label>
-      <input type="text" id="videoID">
-      <input type="submit" value="Submit">
+      <input type="text" id="movieID">
+      <input type="submit" value="Load Movie">
     </form>
 
     <form id="tvIDForm">
       <label for="tvID">TV Show ID</label>
       <input type="text" id="tvID">
-      <input type="submit" value="Submit">
+      <input type="submit" value="Load TV Show">
     </form>
-    <iframe src="" width="100%" height="100%" frameborder="0" allowfullscreen allow="encrypted-media" id="videoSource"></iframe>
-    
-    <script>
-      const movieIDFormOutput = document.getElementById('movieIDForm');
-      const tvIDFormOutput = document.getElementById('tvIDForm');
-      const videoSource = document.getElementById('videoSource');
-      
-      videoIDFormOutput.addEventListener('submit', function(event) {
-        event.preventDefault();
-        const movieIDInput = document.getElementById('movieID');
-        const tvIDInput = document.getElementByID('tvID');
-        videoSource.src = "https://player.videasy.net/movie/" + videoIDInput.value + tvIDInput.value + "/";
 
+    <iframe
+      id="videoSource"
+      src=""
+      width="100%"
+      height="500"
+      frameborder="0"
+      allowfullscreen
+      allow="encrypted-media">
+    </iframe>
+
+    <script>
+      const movieForm = document.getElementById('movieIDForm');
+      const tvForm = document.getElementById('tvIDForm');
+      const videoSource = document.getElementById('videoSource');
+
+      movieForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const movieID = document.getElementById('movieID').value;
+        videoSource.src = "https://player.videasy.net/movie/" + movieID + "/";
+      });
+
+      tvForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const tvID = document.getElementById('tvID').value;
+        videoSource.src = "https://player.videasy.net/tv/" + tvID + "/";
       });
     </script>
-    
+
   </body> 
 </html>
