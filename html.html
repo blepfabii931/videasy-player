@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Videasy Player</title>
+  </head> 
+  <body>
+    
+    <form id="videoIDForm">
+      <label for="videoID">Video ID</label>
+      <input type="text" id="videoID">
+      <input type="submit" value="Submit">
+    </form>
+    
+    <iframe src="" width="100%" height="100%" frameborder="0" allowfullscreen allow="encrypted-media" id="videoSource"></iframe>
+    
+    <script>
+      const videoIDFormOutput = document.getElementById('videoIDForm');
+      const videoSource = document.getElementById('videoSource');
+      
+      videoIDFormOutput.addEventListener('submit', function(event) {
+        event.preventDefault();
+        const videoIDInput = document.getElementById('videoID');
+        videoSource.src = "https://player.videasy.net/movie/" + videoIDInput.value + "/";
+
+      });
+    </script>
+    
+  </body> 
+</html>
